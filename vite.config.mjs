@@ -1,6 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
 import Vue from '@vitejs/plugin-vue'
-import Fonts from 'unplugin-fonts/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { VitePluginRadar } from 'vite-plugin-radar'
@@ -21,17 +20,6 @@ export default defineConfig({
         configFile: 'src/styles/settings.scss',
       },
     }),
-    Fonts({
-      fontsource: {
-        families: [
-          {
-            name: 'Roboto',
-            weights: [100, 300, 400, 500, 700, 900],
-            styles: ['normal', 'italic'],
-          },
-        ],
-      },
-    }),
     VitePWA({
       // 設定 npm run dev 也能測試 PWA
       devOptions: {
@@ -47,6 +35,19 @@ export default defineConfig({
         // 要快取哪些檔案
         // 設定成所有資料夾的所有檔案
         globPatterns: ['**/*'],
+        // 每個主題的字型都從 Google Fonts 下載，用過的留在快取裡，離線也能用
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/css2/,
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'font-styles' },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\//,
+            handler: 'CacheFirst',
+            options: { cacheName: 'fonts' },
+          },
+        ],
         // 是否要忽略網址參數，這兩個路徑網址參數不同，會被當成是不同檔案
         // a.jpg?fbclid=123
         // a.jpg?fbclid=456

@@ -14,7 +14,8 @@ import { registerPlugins } from '@/plugins'
 import App from './App.vue'
 
 // Styles
-import 'unfonts.css'
+import '@/styles/main.css'
+import '@/styles/looks.css'
 
 const app = createApp(App)
 

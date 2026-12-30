@@ -1,0 +1,100 @@
+/**
+ * src/styles/main.css
+ *
+ * 全站共用的字型和樣式
+ */
+
+:root {
+  /* 內文用系統內建字型，不用下載 */
+  --v-font-body: system-ui, 'PingFang TC', 'Microsoft JhengHei UI', 'Noto Sans TC', sans-serif;
+  /* 下面這些每個主題不一樣，在 looks.css 設定 */
+  --v-font-heading: var(--v-font-body);
+  --font-number: var(--v-font-heading);
+  --heading-weight: 700;
+  --button-radius: 16px;
+  --sheet-radius: 16px;
+}
+
+/* 首頁的標題要留多少空間，由每個主題自己決定 */
+:where(.stage) :where(h1, p) {
+  margin: 0;
+}
+
+::selection {
+  background: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+
+/* 用鍵盤操作時，看得出現在停在哪個按鈕 */
+.v-btn:focus-visible {
+  outline: 3px solid rgb(var(--v-theme-on-background));
+  outline-offset: 3px;
+}
+
+/* 工作和休息切換時，背景慢慢變色 */
+.v-application,
+.v-toolbar,
+.v-footer {
+  transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 事項頁和設定頁共用的卡片 */
+.sheet {
+  overflow: hidden;
+  border-radius: var(--sheet-radius);
+  background: rgb(var(--v-theme-surface));
+  color: rgb(var(--v-theme-on-surface));
+  box-shadow: 0 20px 28px -14px rgba(var(--v-shadow-color), 0.45);
+}
+
+.sheet-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 8px clamp(20px, 4vw, 32px);
+  background: rgb(var(--v-theme-band));
+  color: rgb(var(--v-theme-on-band));
+  font-family: var(--v-font-heading);
+  font-size: 2rem;
+  font-weight: var(--heading-weight);
+  line-height: 1.4;
+}
+
+.sheet-body {
+  padding: 24px clamp(20px, 4vw, 32px) 20px;
+}
+
+.sheet-count {
+  font-family: var(--font-number);
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.sheet .v-btn:not(.v-btn--icon) {
+  border-radius: var(--button-radius);
+  font-family: var(--v-font-heading);
+  font-size: 1.0625rem;
+  font-weight: var(--heading-weight);
+}
+
+/* 事項前面的標記，每個主題長得不一樣 */
+.mark {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(var(--v-theme-accent));
+  color: rgb(var(--v-theme-surface));
+  font-family: var(--font-number);
+  font-size: 1.125rem;
+  font-weight: var(--heading-weight);
+  line-height: 1;
+}
+
+.mark--done {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+  color: rgb(var(--v-theme-accent));
+}

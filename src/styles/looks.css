@@ -1,0 +1,363 @@
+/**
+ * src/styles/looks.css
+ *
+ * 每個主題的字型、圓角、卡片和事項標記
+ * 顏色在 constants/themes.js，首頁的倒數畫面在 components/timers
+ */
+
+/* 戳戳樂 */
+[data-look='poke'] {
+  --v-font-heading: 'LXGW Marker Gothic', var(--v-font-body);
+  --font-number: 'Bowlby One', var(--v-font-body);
+  --heading-weight: 400;
+}
+
+[data-look='poke'] .sheet-count {
+  color: #fff;
+}
+
+/* 小綠人 */
+[data-look='walk'] {
+  --v-font-heading: 'Noto Sans TC', var(--v-font-body);
+  --heading-weight: 900;
+  --button-radius: 10px;
+  --sheet-radius: 12px;
+}
+
+/* 首頁的按鈕和頁尾都在馬路上 */
+[data-look='walk'] .app--home {
+  --control-text: #fff;
+  --footer-color: #34383b;
+  --footer-text: #fff;
+}
+
+/* 標題是馬路，下面有車道線 */
+[data-look='walk'] .sheet-title {
+  padding-block: 10px 24px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 30px, transparent 0 52px) 0 calc(100% - 9px) / 100% 6px
+      no-repeat,
+    rgb(var(--v-theme-band));
+}
+
+/* 事項是燈號，做完就熄燈 */
+[data-look='walk'] .mark {
+  border-radius: 10px;
+  background: radial-gradient(circle, #35e07f 61%, #14181a 64%);
+  color: #06281a;
+}
+
+[data-look='walk'] .mark--done {
+  background: radial-gradient(circle, #4a5256 61%, #14181a 64%);
+  color: #fff;
+}
+
+/* 電鍋 */
+[data-look='cook'] {
+  --v-font-heading: 'Chiron GoRound TC', var(--v-font-body);
+  --heading-weight: 900;
+  --button-radius: 14px;
+  --sheet-radius: 18px;
+}
+
+/* 廚房的磁磚牆，選單後面也要對齊 */
+[data-look='cook'] {
+  --grout: rgb(255 255 255 / 0.6);
+}
+
+[data-look='cook'] .v-application,
+[data-look='cook'] .app-bar,
+[data-look='cook'] .app-footer {
+  background-image:
+    linear-gradient(var(--grout) 3px, transparent 3px),
+    linear-gradient(90deg, var(--grout) 3px, transparent 3px);
+  background-attachment: fixed;
+  background-size: 64px 64px;
+}
+
+[data-look='cook'] .app--home .app-bar,
+[data-look='cook'] .app--home .app-footer {
+  background-image: none;
+}
+
+/* 首頁的按鈕放在磨石子檯面上，頁尾是檯面的側邊 */
+[data-look='cook'] .app--home {
+  --control-color: #fff;
+  --control-text: #2a1412;
+  --footer-color: #efe9e1;
+  --footer-text: #2a1412;
+}
+
+/* 磨石子有花紋，上面的字要有底色才看得清楚 */
+[data-look='cook'] .home .hint {
+  margin-bottom: 16px;
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: var(--footer-color);
+  color: var(--footer-text);
+}
+
+/* 標題是紅色的鍋身，下面有一圈不鏽鋼 */
+[data-look='cook'] .sheet-title {
+  border-bottom: 7px solid;
+  border-image: linear-gradient(90deg, #97a3aa, #f4f7f8 30%, #aeb9bf 55%, #eef2f4 80%, #8b979e) 1;
+}
+
+/* 事項是鍋蓋，做完就換成紅色的 */
+[data-look='cook'] .mark {
+  background: radial-gradient(circle at 36% 28%, #fff, #d3dade 48%, #98a3a9);
+  color: #2a1412;
+}
+
+[data-look='cook'] .mark--done {
+  background: radial-gradient(circle at 36% 28%, #ef5a48, #c3231a 52%, #86140d);
+  color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-look='cook'] {
+    --grout: rgb(255 255 255 / 0.14);
+  }
+
+  [data-look='cook'] .app--home {
+    --control-color: #e8e2d8;
+    --footer-color: #4d4845;
+    --footer-text: #fff;
+  }
+}
+
+/* 香篆 */
+[data-look='incense'] {
+  --v-font-heading: 'Cactus Classical Serif', var(--v-font-body);
+  --heading-weight: 400;
+  --button-radius: 2px;
+  --sheet-radius: 2px;
+}
+
+[data-look='incense'] .sheet-title {
+  padding-block: 18px 0;
+}
+
+/* 事項是印章，做完就蓋「畢」 */
+[data-look='incense'] .mark {
+  border-radius: 5px 3px 6px 4px;
+  font-size: 1.375rem;
+}
+
+/* 手搖飲 */
+[data-look='tea'] {
+  --v-font-heading: 'Huninn', var(--v-font-body);
+  --heading-weight: 400;
+  --button-radius: 999px;
+  --sheet-radius: 12px;
+}
+
+/* 選單是杯子的封膜，吸管從後面插進來 */
+[data-look='tea'] .app--home .app-bar {
+  border-bottom: 5px solid rgb(255 255 255 / 0.72);
+  background: rgb(var(--v-theme-background));
+}
+
+/* 跟杯子上的貼紙一樣，標題下面是虛線 */
+[data-look='tea'] .sheet-title {
+  padding-block: 14px 10px;
+  background:
+    repeating-linear-gradient(90deg, rgb(var(--v-theme-on-surface)) 0 8px, transparent 0 14px) 0
+      100% / 100% 2px no-repeat,
+    rgb(var(--v-theme-band));
+}
+
+/* 事項是珍珠，做完就吸掉了 */
+[data-look='tea'] .mark:not(.mark--done) {
+  background: radial-gradient(circle at 34% 28%, #a9796a, #4a2620 34%, #22100d 78%);
+  color: #fff;
+}
+
+/* 生字簿 */
+[data-look='book'] {
+  --v-font-heading: 'Iansui', var(--v-font-body);
+  --heading-weight: 700;
+  --button-radius: 8px;
+  --sheet-radius: 3px 10px 10px 3px;
+}
+
+[data-look='book'] .sheet-title {
+  padding-block: 12px 4px;
+  border-bottom: 5px double rgb(var(--v-theme-rule));
+}
+
+/* 事項是國字格，做完就打勾 */
+[data-look='book'] .mark {
+  border: 2px solid rgb(var(--v-theme-rule));
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(90deg, rgb(var(--v-theme-rule)) 0 4px, transparent 0 8px) 50% 50% /
+      100% 1.5px no-repeat,
+    repeating-linear-gradient(rgb(var(--v-theme-rule)) 0 4px, transparent 0 8px) 50% 50% / 1.5px
+      100% no-repeat;
+  box-shadow: none;
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 1.375rem;
+}
+
+[data-look='book'] .mark--done {
+  color: #d8261c;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-look='book'] .mark--done {
+    color: #ff8a7e;
+  }
+}
+
+/* 番茄罐頭 */
+[data-look='can'] {
+  --v-font-heading: 'WDXL Lubrifont TC', var(--v-font-body);
+  --font-number: 'Bowlby One', var(--v-font-body);
+  --heading-weight: 400;
+  --button-radius: 999px;
+  --sheet-radius: 14px;
+}
+
+/* 標題是罐頭的標籤，上下有金色的邊 */
+[data-look='can'] .sheet-title {
+  border-block: 5px solid #ffc93a;
+  font-size: 2.25rem;
+}
+
+/* 事項是罐頭的蓋子，做完就打開了 */
+[data-look='can'] .mark {
+  background:
+    radial-gradient(circle, transparent 50%, #7d878c 51% 55%, transparent 56%),
+    linear-gradient(135deg, #f7f9fa, #b3bdc2 50%, #e9eef0);
+  box-shadow: inset 0 0 0 2px #7d878c;
+  color: #3a1604;
+}
+
+[data-look='can'] .mark--done {
+  background: radial-gradient(circle, #d3241a 56%, #e9eef0 58%);
+  color: #fff;
+}
+
+/* 黃曆 */
+[data-look='almanac'] {
+  --v-font-heading: 'Noto Serif TC', var(--v-font-body);
+  --font-number: 'Gravitas One', var(--v-font-heading);
+  --heading-weight: 900;
+  --button-radius: 3px;
+  --sheet-radius: 5px 5px 0 0;
+}
+
+/* 內容外面有兩層框 */
+[data-look='almanac'] .sheet-body {
+  margin: 14px;
+  padding: 18px clamp(14px, 3vw, 24px) 14px;
+  border: 5px double rgb(var(--v-theme-accent));
+}
+
+[data-look='almanac'] .sheet-title {
+  justify-content: center;
+}
+
+/* 錄音帶 */
+[data-look='tape'] {
+  --v-font-heading: 'LXGW WenKai TC', var(--v-font-body);
+  --font-number: 'Barlow Condensed', var(--v-font-body);
+  --heading-weight: 700;
+  --button-radius: 4px 4px 9px 9px;
+  --sheet-radius: 4px;
+  --stripes: linear-gradient(#e2391f 33.3%, #f58a1f 33.3% 66.6%, #ffc93a 66.6%);
+}
+
+/* 首頁的按鈕是錄音機的按鍵，正在用的那個會卡在下面 */
+[data-look='tape'] .app--home {
+  --control-color: #f3e8d6;
+  --control-text: #2a1206;
+}
+
+[data-look='tape'] .app--home .controls {
+  gap: 5px;
+}
+
+[data-look='tape'] .app--home .controls .v-btn {
+  border: 0;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.5),
+    0 7px 0 #14100e,
+    0 14px 14px -4px rgb(30 8 0 / 0.5);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+[data-look='tape'] .app--home .controls .v-btn:active,
+[data-look='tape'] .app--home .controls .v-btn.is-pressed {
+  box-shadow:
+    inset 0 4px 6px rgb(30 8 0 / 0.45),
+    0 1px 0 #14100e;
+  transform: translateY(6px);
+}
+
+/* 標題下面跟卡帶的貼紙一樣有三條線 */
+[data-look='tape'] .sheet-title {
+  padding-block: 10px 28px;
+  background:
+    var(--stripes) 0 100% / 100% 18px no-repeat,
+    rgb(var(--v-theme-band));
+}
+
+[data-look='tape'] .mark {
+  border-radius: 5px;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+/* 捷運 */
+[data-look='metro'] {
+  --v-font-heading: 'Noto Sans TC', var(--v-font-body);
+  --heading-weight: 900;
+  --button-radius: 6px;
+  --sheet-radius: 6px;
+}
+
+/* 背景和路線圖一起變色 */
+[data-look='metro'] .v-application,
+[data-look='metro'] .v-toolbar,
+[data-look='metro'] .v-footer {
+  transition-duration: 0.4s;
+}
+
+/* 事項是車站，用路線連在一起 */
+[data-look='metro'] .item {
+  position: relative;
+}
+
+[data-look='metro'] .item::before {
+  position: absolute;
+  top: -1px;
+  bottom: 0;
+  left: 18px;
+  width: 9px;
+  background: rgb(var(--v-theme-accent));
+  content: '';
+}
+
+[data-look='metro'] .item:first-child::before {
+  top: 50%;
+}
+
+[data-look='metro'] .item:last-child::before {
+  bottom: 50%;
+}
+
+[data-look='metro'] .sheet .item .mark {
+  z-index: 1;
+  width: 45px;
+  height: 30px;
+  border: 3px solid rgb(var(--v-theme-on-surface));
+  border-radius: 999px;
+  background: rgb(var(--v-theme-surface));
+  box-shadow: none;
+  color: rgb(var(--v-theme-on-surface));
+  font-size: 0.875rem;
+}
