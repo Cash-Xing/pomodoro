@@ -1,92 +1,153 @@
-# 20261223
+# 🍅 番茄鐘（Pomodoro）
 
-Scaffolded with Vuetify CLI.
-https://cash-xing.github.io/pomodoro/
+以 Vue 3 + Vite 8 + Vuetify 4 + Pinia 3 打造的番茄鐘。專注 25 分鐘、休息 5 分鐘，倒數畫面有**十種臺灣味主題**可以隨時切換：戳戳樂一分鐘戳一個洞、電鍋的水慢慢煮乾、黃曆一分鐘撕一張。另外有待辦事項、鈴聲與桌面通知，也可以安裝到手機離線使用。
 
-## ❗️ Documentation
+> 作者：[Cash-Xing](https://github.com/Cash-Xing)｜[▶ 線上使用](https://cash-xing.github.io/pomodoro/)
 
-- Primary docs: https://vuetifyjs.com/
-- Getting started guide: https://vuetifyjs.com/en/getting-started/installation/
-- Community support: https://community.vuetifyjs.com/
-- Issue tracker: https://issues.vuetifyjs.com/
+![戳戳樂主題的倒數畫面](docs/images/home.png)
 
-## 🧱 Stack
+## 目錄
 
-- Framework: Vue 3 + Vite
-- UI Library: Vuetify
-- Language: JavaScript
-- Package manager: npm
+- [功能特色](#功能特色)
+- [操作方式](#操作方式)
+- [安裝與啟動](#安裝與啟動)
+- [環境變數與預設時間](#環境變數與預設時間)
+- [技術棧](#技術棧)
+- [專案結構](#專案結構)
+- [素材與版權](#素材與版權)
+- [已知限制](#已知限制)
 
-## 🧭 Start Here
+## 功能特色
 
-- Main entry: `src/main.js`
-- Main app component: `src/App.vue`
-- Main styles: `src/styles/`
-- Plugin setup: `src/plugins/`
+### 🎨 十種主題
 
-## 📁 Project Structure
+按右上角的「主題」就能切換，倒數不會中斷。每個主題都有自己的字型、配色和倒數方式，工作和休息的顏色也不一樣。
 
-- `src/main.js` — application entry point
-- `src/App.vue` — root component
-- `src/components/` — reusable Vue components
-- `src/plugins/` — plugin registration and setup
-- `src/styles/` — global styles and theme settings
-- `public/` — static public files
+| 主題     | 怎麼看時間                                 |
+| -------- | ------------------------------------------ |
+| 戳戳樂   | 一分鐘戳破一個洞，掉出一顆番茄             |
+| 小綠人   | 番茄過馬路，一分鐘走過一條斑馬線           |
+| 電鍋     | 量杯的水位就是剩下的時間，一格一分鐘       |
+| 香篆     | 香粉沿著迴紋慢慢燒，一道一分鐘             |
+| 手搖飲   | 飲料越喝越少，一分鐘吸走一顆珍珠           |
+| 生字簿   | 照筆順寫「番茄鐘」，40 筆剛好寫 25 分鐘    |
+| 番茄罐頭 | 3D 罐頭慢慢轉，箭頭指著剩下的分鐘數        |
+| 黃曆     | 一分鐘撕一張，附上當天的農曆、節氣和宜忌   |
+| 錄音帶   | 帶子從左邊捲到右邊，休息時翻到 B 面        |
+| 捷運     | 列車繞番茄線一圈，一分鐘一站，終點站是休息 |
 
-## ✨ Enabled Features
+![十種主題](docs/images/themes.png)
 
-- ESLint
-- Pinia
-- Vuetify MCP
-- File Router
+### ⏱️ 倒數與提醒
 
-## 💿 Install
+- 工作和休息自動輪流，做完一項就接著下一項
+- 可以暫停、繼續，或跳過這一輪
+- 時間到會播放鈴聲，並跳出桌面通知
+- 重新整理後，事項和剩餘時間都還在
 
-Use your selected package manager (npm) to install dependencies:
+### 📝 待辦事項
+
+- 新增、修改、刪除事項，三個字以上才能新增
+- 完成的事項會自動移到「已完成」
+
+![事項頁](docs/images/list.png)
+
+### 📱 手機與離線
+
+- 手機、平板、電腦都有對應的排版
+- 跟著系統切換淺色和深色模式
+- 可以加到手機主畫面，開過一次之後沒有網路也能用
+- 系統開啟「減少動態效果」時，會減少動畫
+
+![手機畫面](docs/images/mobile.png)
+
+## 操作方式
+
+1. 到「事項」新增要做的事，會照順序一項一項做。
+2. 回到「首頁」按「開始」，開始 25 分鐘的倒數。
+3. 時間到會自動休息 5 分鐘，再接著做下一項。
+4. 想換畫面就按「主題」，想換鈴聲就到「設定」試聽後選擇。
+
+| 按鈕 | 作用                                   |
+| ---- | -------------------------------------- |
+| 開始 | 開始倒數，或從暫停的地方繼續           |
+| 暫停 | 停在目前的時間                         |
+| 跳過 | 直接結束這一輪，工作中的事項會算成完成 |
+
+## 安裝與啟動
+
+需要 Node.js 20.19 以上，或 22.12 以上。
 
 ```bash
-npm install
-```
-
-## 🚀 Quick Start
-
-```bash
+git clone https://github.com/Cash-Xing/pomodoro.git
+cd pomodoro
 npm install
 npm run dev
 ```
 
-## 🏗️ Build
+開啟 <http://localhost:3000> 就能看到畫面。
 
-```bash
-npm run build
+| 指令               | 作用                       |
+| ------------------ | -------------------------- |
+| `npm run dev`      | 啟動開發伺服器             |
+| `npm run build`    | 建置正式版，輸出到 `dist/` |
+| `npm run preview`  | 在本機預覽正式版           |
+| `npm run lint`     | 檢查程式碼                 |
+| `npm run lint:fix` | 檢查並自動修正             |
+
+推送到 `main` 後，GitHub Actions 會自動建置並部署到 GitHub Pages。
+
+## 環境變數與預設時間
+
+單位是秒。開發時的時間很短，方便測試整個流程。
+
+| 變數              | 說明     | 開發 `.env.development` | 正式 `.env.production` |
+| ----------------- | -------- | ----------------------- | ---------------------- |
+| `VITE_TIME`       | 工作時間 | 5                       | 1500（25 分鐘）        |
+| `VITE_TIME_BREAK` | 休息時間 | 3                       | 300（5 分鐘）          |
+
+## 技術棧
+
+| 類別       | 套件                                                                    |
+| ---------- | ----------------------------------------------------------------------- |
+| 框架與建置 | Vue 3、Vite 8、Vue Router 5（依檔案產生路由）                           |
+| 介面       | Vuetify 4、Material Design Icons                                        |
+| 狀態管理   | Pinia 3、pinia-plugin-persistedstate（存在 localStorage）               |
+| 動畫與繪圖 | Anime.js（撕黃曆）、AutoAnimate（事項清單）、simplex-noise（煙）        |
+| 物理與 3D  | Matter.js（掉落的番茄和珍珠）、Three.js（番茄罐頭）                     |
+| 其他       | VueUse（桌面通知等）、lunar-javascript（農曆）、vite-plugin-pwa（離線） |
+| 程式碼品質 | ESLint、Prettier                                                        |
+
+## 專案結構
+
+```text
+├─ docs/images/        README 的截圖
+├─ public/             網站圖示、手機啟動畫面
+└─ src/
+   ├─ assets/          鈴聲、圖片、筆順資料
+   ├─ components/      共用元件，例如主題選單
+   │  └─ timers/       十個主題的倒數畫面
+   ├─ composables/     倒數畫面共用的邏輯
+   ├─ constants/       主題、鈴聲的設定
+   ├─ pages/           首頁、事項、設定
+   ├─ plugins/         Vuetify 等套件的設定
+   ├─ router/          路由
+   ├─ stores/          事項、時間、設定的狀態
+   ├─ styles/          全站和各主題的樣式
+   └─ utils/           繪圖、動畫和計算的工具
 ```
 
-## 🧪 Available Scripts
+## 素材與版權
 
-- `npm run dev`
-- `npm run build`
-- `npm run preview`
-- `npm run build-only`
-- `npm run type-check`
-- `npm run lint`
-- `npm run lint:fix`
+- 番茄鐘圖示：[Pomodoro technique icons created by Magnific - Flaticon](https://www.flaticon.com/free-icons/pomodoro-technique)
+- 生字簿的筆順資料：[hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)，依 [Arphic Public License](public/ARPHICPL.TXT) 授權使用
+- 標題和數字的字型：由 [Google Fonts](https://fonts.google.com/) 提供
 
-## 🤖 Vuetify MCP Server
+## 已知限制
 
-This project is configured with the Vuetify Model Context Protocol (MCP) server.
-To install and configure the MCP server for your favorite IDE (Cursor, Trae, Windsurf, VS Code, Claude Desktop, etc.) run:
-
-```bash
-npx -y @vuetify/mcp-cli
-```
-
-This will open an interactive setup wizard to help you connect your AI assistant to the Vuetify ecosystem.
-
-## 💪 Support Vuetify Development
-
-This project uses Vuetify - an MIT licensed Open Source project. We are glad to welcome contributors and any support for ongoing development:
-
-- Contribute to Vuetify and ecosystem projects: https://github.com/vuetifyjs
-- Request enterprise support: https://support.vuetifyjs.com/
-- Sponsor on GitHub: https://github.com/sponsors/vuetifyjs
-- Support on Open Collective: https://opencollective.com/vuetify
+- 工作和休息的長度寫在環境變數裡，畫面上不能調整。
+- 資料只存在目前的瀏覽器，換裝置不會同步，清除瀏覽資料後就會消失。
+- 重新整理後倒數會停住，要再按一次「開始」。
+- 手機鎖定螢幕或切到其他 App 時，瀏覽器可能會暫停網頁，鈴聲要等回到畫面才會響。
+- 桌面通知要先允許權限，部分手機瀏覽器不支援。
+- 第一次使用某個主題時需要網路，才能下載它的字型。
