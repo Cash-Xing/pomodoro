@@ -1,0 +1,1 @@
+var e=e=>[...e].reduce((e,t)=>e+(t<`⺀`?.62:1),0),t=(t,n)=>{if(e(t)<=n)return t;let r=[...t];for(;e(r.join(``))>n;)r.pop();return`${r.join(``)}…`};export{e as n,t};
