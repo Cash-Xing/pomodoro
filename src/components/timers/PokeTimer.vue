@@ -201,10 +201,11 @@ defineExpose({ finishRound })
   font-variant-numeric: tabular-nums;
 }
 
-/* 8、9、8 個交錯排成三列 */
+/* 8、9、8 個交錯排成三列
+   欄寬要寫 minmax(0, 1fr)，不然 iPhone 會把洞的 margin 多算一次，最右邊那排就超出板子 */
 .holes {
   display: grid;
-  grid-template-columns: repeat(18, 1fr);
+  grid-template-columns: repeat(18, minmax(0, 1fr));
   align-content: center;
   height: 33.4cqi;
   padding-inline: 6cqi;
@@ -271,7 +272,7 @@ defineExpose({ finishRound })
 }
 
 .poke-board--break .holes {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .poke-board--break .holes-item {
@@ -350,7 +351,7 @@ defineExpose({ finishRound })
   }
 
   .holes {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     height: 96cqi;
     padding-inline: 4.6cqi;
   }
@@ -383,7 +384,7 @@ defineExpose({ finishRound })
 
   /* 五個洞排成骰子的 5 點 */
   .poke-board--break .holes {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .poke-board--break .holes-item:nth-child(n) {

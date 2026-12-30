@@ -293,6 +293,8 @@ defineExpose({ finishRound })
 
 .cassette {
   position: relative;
+  /* 沒寫寬度的話，iPhone 會算成 0，整個卡帶都看不到 */
+  width: 100%;
   aspect-ratio: 1000 / 632;
   color: var(--print);
   container-type: inline-size;

@@ -72,6 +72,8 @@ const tear = computed(() =>
 
   display: grid;
   flex: none;
+  /* 舊的 iPhone 要兩個都寫，數字才會在正中間 */
+  place-content: center;
   place-items: center;
   aspect-ratio: 1;
   border-radius: 50%;
